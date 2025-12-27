@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>growthcodedev webstore</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="hidden">
+    <div class="bg"></div>
+
+    <div class="frame">
+      <header class="top">
+        <div class="brand">
+          <div class="mark">G</div>
+          <div class="btxt">
+            <div id="serverName" class="title">GrowthCodeDev</div>
+            <div class="sub">Webstore RP • Packs • VIP • Services</div>
+          </div>
+        </div>
+
+        <div class="profile">
+          <div class="bal">
+            <div class="balLabel">Solde</div>
+            <div class="balValue"><span id="balance">0</span> <span id="currency">Coins</span></div>
+          </div>
+          <button id="closeBtn" class="icon">✕</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="hero">
+          <div class="heroLeft">
+            <div class="badge">GROWTHCODEDEV • STORE</div>
+            <h1>Webstore RP premium, clean, rapide.</h1>
+            <p>Ajoute des packs au panier, applique un code promo, et paye en coins. Le serveur valide tout.</p>
+
+            <div class="heroActions">
+              <button id="goPacks" class="primary">Voir les packs <span>→</span></button>
+              <button id="goFAQ" class="ghost">FAQ</button>
+            </div>
+
+            <div class="trust">
+              <div class="trustItem"><b>Livraison</b><span>Instant</span></div>
+              <div class="trustItem"><b>Logs</b><span>DB / Events</span></div>
+              <div class="trustItem"><b>Safe</b><span>Server-side</span></div>
+            </div>
+          </div>
+
+          <div class="heroRight">
+            <div class="cardBig">
+              <div class="cardBigTop">
+                <div class="spark"></div>
+                <div>
+                  <div class="cardBigTitle" id="featuredTitle">VIP Diamond</div>
+                  <div class="cardBigSub" id="featuredSub">Le pack premium du serveur</div>
+                </div>
+                <div class="pricePill"><span id="featuredPrice">2490</span> <span class="muted" id="featuredCurrency">Coins</span></div>
+              </div>
+
+              <div class="features" id="featuredFeatures">
+                <div class="feat">✔ Accès VIP</div>
+                <div class="feat">✔ Priorité queue</div>
+                <div class="feat">✔ Bonus RP</div>
+                <div class="feat">✔ Badge / Skin</div>
+              </div>
+
+              <button class="cta" id="buyFeatured">Ajouter au panier</button>
+              <div class="note">ESC pour fermer • Shift+clic = +5</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content">
+          <div class="left">
+            <div class="sectionTitle" id="packsAnchor">
+              <div>
+                <div class="h">Packs</div>
+                <div class="s">Catalogue UI • Validation serveur</div>
+              </div>
+
+              <div class="filters">
+                <input id="search" placeholder="Rechercher (VIP, voiture, business…)" />
+                <div id="cats" class="cats"></div>
+              </div>
+            </div>
+
+            <div id="grid" class="grid"></div>
+
+            <div class="faq" id="faqAnchor">
+              <div class="h">FAQ</div>
+              <div class="faqGrid">
+                <div class="faqCard">
+                  <b>Puis-je tricher les prix ?</b>
+                  <p>Non. Le serveur recalcule tout, ignore ton JS si modifié.</p>
+                </div>
+                <div class="faqCard">
+                  <b>Comment appliquer VIP/veh/business ?</b>
+                  <p>Écoute l’event <code>growthcodedev:webstore:applyPack</code> ou utilise les events de grant.</p>
+                </div>
+                <div class="faqCard">
+                  <b>Coins persistants ?</b>
+                  <p>Oui via DB. Et transactions loggées.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="cart">
+            <div class="cartTop">
+              <div class="cartTitle">Panier <span id="cartCount" class="pill">0</span></div>
+              <button id="clear" class="link">Vider</button>
+            </div>
+
+            <div id="cartList" class="cartList"></div>
+
+            <div class="promo">
+              <div class="promoTitle">Code promo</div>
+              <div class="promoRow">
+                <input id="promoCode" placeholder="EX: WELCOME10" />
+                <button id="applyPromo" class="mini">Appliquer</button>
+              </div>
+              <div id="promoMsg" class="promoMsg"></div>
+            </div>
+
+            <div class="pay">
+              <div class="row"><span>Sous-total</span><b id="subTotal">0</b></div>
+              <div class="row"><span>Réduction</span><b id="discount">0</b></div>
+              <div class="row big"><span>Total</span><b id="total">0</b></div>
+
+              <div class="payMethods">
+                <button class="pm active" data-m="coins">Coins</button>
+              </div>
+
+              <button id="checkout" class="primary full">Payer <span>→</span></button>
+              <div class="tiny">Le serveur valide panier, promo, et solde.</div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

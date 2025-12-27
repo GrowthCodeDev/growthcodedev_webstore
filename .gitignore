@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Node / build (si tu en ajoutes plus tard)
+node_modules/
+dist/
+
+# Env / secrets
+.env
+.env.*
+config.local.*
