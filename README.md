@@ -5,6 +5,15 @@ Webstore RP **FiveM (ESX)** avec interface NUI moderne et **sécurité server-si
 
 ---
 
+# growthcodedev_webstore
+
+![FiveM](https://img.shields.io/badge/FiveM-ESX-blue?style=for-the-badge)
+![Security](https://img.shields.io/badge/Security-Server%20Authoritative-success?style=for-the-badge)
+![Anti-Cheat](https://img.shields.io/badge/Anti--Cheat-Token%20%2B%20Nonce-critical?style=for-the-badge)
+![Database](https://img.shields.io/badge/Database-MySQL%20%2B%20oxmysql-orange?style=for-the-badge)
+![UI](https://img.shields.io/badge/UI-NUI%20Modern-purple?style=for-the-badge)
+
+
 ## ✨ Fonctionnalités
 
 ### 🛒 Webstore
